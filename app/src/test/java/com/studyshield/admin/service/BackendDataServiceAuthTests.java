@@ -1,6 +1,5 @@
 package com.studyshield.admin.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.studyshield.admin.config.BackendApiProperties;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.AfterEach;
@@ -18,6 +17,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.springframework.web.client.RestClient;
+import tools.jackson.databind.ObjectMapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
