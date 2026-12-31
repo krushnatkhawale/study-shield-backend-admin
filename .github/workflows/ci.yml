@@ -16,6 +16,24 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: gradle
+      - name: Ensure PostgreSQL server is available
+        run: |
+          shopt -s nullglob
+          found=false
+          for bin in /usr/lib/postgresql/*/bin; do
+            if [ -x "$bin/initdb" ] && [ -x "$bin/pg_ctl" ] && [ -x "$bin/postgres" ]; then
+              echo "TEST_POSTGRES_BIN=$bin" >> "$GITHUB_ENV"
+              found=true
+              break
+            fi
+          done
+          if [ "$found" = false ]; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql
+            bin=$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -n 1)
+            test -x "$bin/initdb"
+            echo "TEST_POSTGRES_BIN=$bin" >> "$GITHUB_ENV"
+          fi
       - name: Run JUnit tests
         id: tests
         run: ./gradlew test --continue
@@ -51,6 +69,24 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: gradle
+      - name: Ensure PostgreSQL server is available
+        run: |
+          shopt -s nullglob
+          found=false
+          for bin in /usr/lib/postgresql/*/bin; do
+            if [ -x "$bin/initdb" ] && [ -x "$bin/pg_ctl" ] && [ -x "$bin/postgres" ]; then
+              echo "TEST_POSTGRES_BIN=$bin" >> "$GITHUB_ENV"
+              found=true
+              break
+            fi
+          done
+          if [ "$found" = false ]; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql
+            bin=$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -n 1)
+            test -x "$bin/initdb"
+            echo "TEST_POSTGRES_BIN=$bin" >> "$GITHUB_ENV"
+          fi
       - name: Measure coverage for this pull request
         id: head
         continue-on-error: true
