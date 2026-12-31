@@ -41,9 +41,9 @@ public class SecurityConfiguration {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authenticationProvider(backendAuthenticationProvider);
         http.headers(headers -> headers.frameOptions(frameOptions -> frameOptions.sameOrigin()));
-        http.csrf(csrf -> csrf.ignoringRequestMatchers("/h2-console/**"));
         http.authorizeHttpRequests(auth -> auth
-                .requestMatchers("/h2-console/**", "/error", "/favicon.ico")
+                .requestMatchers("/h2-console", "/h2-console/**").denyAll()
+                .requestMatchers("/error", "/favicon.ico")
                 .permitAll());
 
         return http.with(VaadinSecurityConfigurer.vaadin(), vaadin -> vaadin

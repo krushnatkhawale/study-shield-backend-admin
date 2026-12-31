@@ -8,9 +8,16 @@ spring:
     password: ${DB_PASSWORD:postgres}
   jpa:
     hibernate:
-      ddl-auto: update
+      # Product Postgres is never changed at admin startup. File H2 enables update automatically.
+      ddl-auto: none
     open-in-view: false
     show-sql: false
+  sql:
+    init:
+      mode: never
+  h2:
+    console:
+      enabled: false
 
 vaadin:
   launch-browser: false
